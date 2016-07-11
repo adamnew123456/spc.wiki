@@ -56,7 +56,7 @@ Following that proposal, namespaces would be identified with the prefix `:`, and
 
 The *empty namespace* is the require namespace which points at the currently compiled module, and is denoted by the single colon `:`. It is added to add regularity, and avoid corner cases when walking recursive namespaces.
 
-This means that the above program is equivalent to the one below:
+This means that the second program is equivalent to the one below:
 
     (require io "lib/io.lisp")
     (declare (hello-world (ascii "Hello, World!\n"))
