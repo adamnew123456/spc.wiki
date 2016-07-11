@@ -16,7 +16,7 @@ For example, to export both the function `print-pair` and the type `pair-type`:
 
 # Resolving Ambiguities
 
-This has the bonus of resolving ambiguities within export, when the type and the function are named the same.
+This has the bonus of resolving ambiguities within export, when the type and the function are named the same. Normally, spc can handle these ambiguities on its own (as it turns out, it isn't ambiguous when a type or a value is required), but since `export` lacks the required context, it has to be told what it is exporting.
 
     (declare (pair (struct (a integer) (b integer)))
              (pair (function pair integer integer)))
