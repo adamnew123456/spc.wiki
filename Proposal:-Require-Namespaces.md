@@ -65,3 +65,21 @@ This means that the second program is equivalent to the one below:
     (define main ()
      (declare)
      (io:println :hello-world))
+
+# Disallowing Namespaces In Declarations
+
+spc adheres to the concept of *namespace freezing,* which means that a namespace cannot have names added to or removed from it, except in the module that the namespace is based off of.
+
+The consequence of this is that functions, values, types, etc. cannot be defined within an already existing namespace - the following is forbidden:
+
+    (require a "a.lisp")
+    (declare (a:injected integer) ; Cannot modify existing namespace
+             (main (function byte)))
+    
+    (define main () ...)
+
+The only namespace allowed within a *declare* or *define* block is either no namespace, or the default namespace:
+
+    (declare (main (function byte)))
+    
+    (define :main () ...)
