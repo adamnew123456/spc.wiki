@@ -26,9 +26,31 @@ To be modified into code that looks like this:
      (declare)
      (io:println hello-world))
 
+Note that resolution is context-dependent, like in the rest of the language. `a:x` could be a type or a value, depending upon whether it was given as an argument to `size-of` or `+`.
+
 # Recursive Namespaces
 
 Recursive namespaces, which are instances where a module exports a namespace that it has imported, are allowed. Doing this requires the implementation of another proposal, **Revamped Exports**.
+
+Following that proposal, namespaces would be identified with the prefix `:`, and can be re-exported like any values and types. Like values and types, they will end up in the namespace of the required module, creating a *recursive namespace*:
+
+    ; a.lisp
+    (require b "b.lisp")
+    (declare (main (function byte)))
+    
+    (define main ()
+     (declare) 
+     (return (b:c:function)))
+
+    ; b.lisp
+    (require c "c.lisp")
+    (export :c)
+    
+    ; c.lisp
+    (declare (function (function byte)))
+    (export 'function)
+    
+    (define function () ...)
 
 # The Empty Namespace
 
