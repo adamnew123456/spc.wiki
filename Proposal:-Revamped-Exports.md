@@ -13,3 +13,11 @@ For example, to export both the function `print-pair` and the type `pair-type`:
                                 (b integer)))
              (print-pair (function byte pair-type)))
     (export *pair-type 'print-pair)
+
+# Resolving Ambiguities
+
+This has the bonus of resolving ambiguities within export, when the type and the function are named the same.
+
+    (declare (pair (struct (a integer) (b integer)))
+             (pair (function pair integer integer)))
+    (export *pair 'pair)
