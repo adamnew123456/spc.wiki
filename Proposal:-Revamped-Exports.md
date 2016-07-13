@@ -1,3 +1,5 @@
+# Implemented!
+
 # Revamped Exports
 
 This proposal is meant to solve an existing issue with how `export` works - namely, that it only works on values, and not on types (or other potential bindings, like namespaces).
