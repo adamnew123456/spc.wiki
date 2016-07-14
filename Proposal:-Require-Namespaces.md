@@ -58,6 +58,7 @@ The *empty namespace* is the require namespace which points at the currently com
 
 This means that the second program is equivalent to the one below:
 
+
     (require io "lib/io.lisp")
     (declare (hello-world (ascii "Hello, World!\n"))
              (main (function byte)))
@@ -83,3 +84,37 @@ The only namespace allowed within a *declare* or *define* block is either no nam
     (declare (main (function byte)))
     
     (define :main () ...)
+
+# Implementation Concerns
+
+- Each module should get a unique prefix which is attached to all its names (exports and non-exports included), which has two properties:
+    1. It is unique across all modules in a program, so that name clashes do not occur.
+    2. It is stable across all builds, so that full recompiles are not necessary to recalculate module prefixes.
+- Modules which export type aliases, but not the base types, should make sense. For example:
+
+    ```
+    ; a.lisp
+    (require b "b.lisp")
+    (declare (main (function byte)))
+
+    (define main ()
+     (declare
+      (a somehow-defined))
+     (block
+      (set a (make-the-thing))
+      ...))
+
+    ; b.lisp
+    (declare
+     (thing (struct ...))
+     (somehow-defined (alias thing))
+     (make-the-thing (function somehow-defined)))
+
+    (export *somehow-defined)
+
+    (define make-the-thing ()
+     (declare)
+     (block
+      ...
+      (return ...)))
+    ```
