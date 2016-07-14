@@ -109,7 +109,6 @@ The only namespace allowed within a *declare* or *define* block is either no nam
      (thing (struct ...))
      (somehow-defined (alias thing))
      (make-the-thing (function somehow-defined)))
-
     (export *somehow-defined)
 
     (define make-the-thing ()
