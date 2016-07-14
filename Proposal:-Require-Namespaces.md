@@ -87,9 +87,14 @@ The only namespace allowed within a *declare* or *define* block is either no nam
 
 # Implementation Concerns
 
-- Each module should get a unique prefix which is attached to all its names (exports and non-exports included), which has two properties:
+- Each module should get a unique prefix which is attached to all its names (exports and non-exports included), which has three properties ideally:
     1. It is unique across all modules in a program, so that name clashes do not occur.
     2. It is stable across all builds, so that full recompiles are not necessary to recalculate module prefixes.
+    3. It does not require a modification of the program
+    Alternatives include:
+    - A hash of the filename (satisfies 1+3, does not satisfy 2)
+    - Add a UUID of the filename, wherever a module exports anything (satisfies 1+2, does not satisfy 3)
+    - 
 - Modules which export type aliases, but not the base types, should make sense. For example:
 
     ```
